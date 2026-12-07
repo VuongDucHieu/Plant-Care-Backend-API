@@ -212,10 +212,12 @@
                 "cardinality": "1:N",
                 "on": {
                   "localFields": [
-                    "id"
+                    "id",
+                    "sessionId"
                   ],
                   "targetFields": [
-                    "parentTokenId"
+                    "parentTokenId",
+                    "sessionId"
                   ]
                 },
                 "to": {
@@ -228,10 +230,12 @@
                 "nullable": true,
                 "on": {
                   "localFields": [
-                    "parentTokenId"
+                    "parentTokenId",
+                    "sessionId"
                   ],
                   "targetFields": [
-                    "id"
+                    "id",
+                    "sessionId"
                   ]
                 },
                 "to": {
@@ -329,7 +333,7 @@
                   }
                 }
               },
-              "revokeDAt": {
+              "revokedAt": {
                 "nullable": true,
                 "type": {
                   "codecId": "pg/timestamptz-date@1",
@@ -401,8 +405,8 @@
                 "lastActivityAt": {
                   "column": "lastActivityAt"
                 },
-                "revokeDAt": {
-                  "column": "revokeDAt"
+                "revokedAt": {
+                  "column": "revokedAt"
                 },
                 "revokedReason": {
                   "column": "revokedReason"
@@ -695,20 +699,20 @@
                 },
                 {
                   "index": {
-                    "unique": [
-                      "parentTokenId"
-                    ]
+                    "name": "RefreshToken_parentTokenId_sessionId_idx_b6560ba5"
                   },
                   "source": {
                     "columns": [
-                      "parentTokenId"
+                      "parentTokenId",
+                      "sessionId"
                     ],
                     "namespaceId": "public",
                     "tableName": "RefreshToken"
                   },
                   "target": {
                     "columns": [
-                      "id"
+                      "id",
+                      "sessionId"
                     ],
                     "namespaceId": "public",
                     "tableName": "RefreshToken"
@@ -716,6 +720,24 @@
                 }
               ],
               "indexes": [
+                {
+                  "columns": [
+                    "id",
+                    "sessionId"
+                  ],
+                  "name": "RefreshToken_id_sessionId_idx_790c63f7",
+                  "prefix": "RefreshToken_id_sessionId_idx",
+                  "unique": false
+                },
+                {
+                  "columns": [
+                    "parentTokenId",
+                    "sessionId"
+                  ],
+                  "name": "RefreshToken_parentTokenId_sessionId_idx_b6560ba5",
+                  "prefix": "RefreshToken_parentTokenId_sessionId_idx",
+                  "unique": false
+                },
                 {
                   "columns": [
                     "sessionId"
@@ -783,7 +805,7 @@
                     "precision": 3
                   }
                 },
-                "revokeDAt": {
+                "revokedAt": {
                   "codecId": "pg/timestamptz-date@1",
                   "dataType": "pg/timestamptz",
                   "nullable": true,
@@ -835,10 +857,10 @@
                 {
                   "columns": [
                     "userId",
-                    "revokeDAt"
+                    "revokedAt"
                   ],
-                  "name": "Session_userId_revokeDAt_idx_7dc02502",
-                  "prefix": "Session_userId_revokeDAt_idx",
+                  "name": "Session_userId_revokedAt_idx_eae4cbef",
+                  "prefix": "Session_userId_revokedAt_idx",
                   "unique": false
                 }
               ],
@@ -904,7 +926,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "03f7b948a6b0b92d76e3e1bc82634ef938379e20b76eef5f6557a5189fbe0f6c"
+    "storageHash": "b720bd81489f0b79bb755fc04a990131e1a7b72d938fa49d372946696e425866"
   },
   "execution": {
     "executionHash": "5748d91f64e33cc159a2616fe0a29246788d7370e60f5494c58d72f7e045e314",

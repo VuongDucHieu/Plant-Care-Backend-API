@@ -23,7 +23,7 @@ import type {
 } from '@prisma/orm-postgres/contract/types';
 
 export type StorageHash =
-  StorageHashBase<'03f7b948a6b0b92d76e3e1bc82634ef938379e20b76eef5f6557a5189fbe0f6c'>;
+  StorageHashBase<'b720bd81489f0b79bb755fc04a990131e1a7b72d938fa49d372946696e425866'>;
 export type ExecutionHash =
   ExecutionHashBase<'5748d91f64e33cc159a2616fe0a29246788d7370e60f5494c58d72f7e045e314'>;
 export type ProfileHash =
@@ -340,7 +340,7 @@ export namespace Models {
     expiresAt: FieldOutputTypes['public']['Session']['expiresAt'];
     id: FieldOutputTypes['public']['Session']['id'];
     lastActivityAt: FieldOutputTypes['public']['Session']['lastActivityAt'];
-    revokeDAt: FieldOutputTypes['public']['Session']['revokeDAt'];
+    revokedAt: FieldOutputTypes['public']['Session']['revokedAt'];
     revokedReason: FieldOutputTypes['public']['Session']['revokedReason'];
     userId: FieldOutputTypes['public']['Session']['userId'];
     refreshTokens: public_RefreshToken[];
@@ -532,6 +532,18 @@ type ContractBase = Omit<
               ];
               indexes: readonly [
                 {
+                  readonly name: 'RefreshToken_id_sessionId_idx_790c63f7';
+                  readonly prefix: 'RefreshToken_id_sessionId_idx';
+                  readonly columns: readonly ['id', 'sessionId'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'RefreshToken_parentTokenId_sessionId_idx_b6560ba5';
+                  readonly prefix: 'RefreshToken_parentTokenId_sessionId_idx';
+                  readonly columns: readonly ['parentTokenId', 'sessionId'];
+                  readonly unique: false;
+                },
+                {
                   readonly name: 'RefreshToken_sessionId_idx_29f415d4';
                   readonly prefix: 'RefreshToken_sessionId_idx';
                   readonly columns: readonly ['sessionId'];
@@ -561,12 +573,12 @@ type ContractBase = Omit<
                   readonly source: {
                     readonly namespaceId: 'public' & NamespaceId;
                     readonly tableName: 'RefreshToken';
-                    readonly columns: readonly ['parentTokenId'];
+                    readonly columns: readonly ['parentTokenId', 'sessionId'];
                   };
                   readonly target: {
                     readonly namespaceId: 'public' & NamespaceId;
                     readonly tableName: 'RefreshToken';
-                    readonly columns: readonly ['id'];
+                    readonly columns: readonly ['id', 'sessionId'];
                   };
                 },
               ];
@@ -600,7 +612,7 @@ type ContractBase = Omit<
                   readonly typeParams: { readonly precision: 3 };
                   readonly many: false;
                 };
-                readonly revokeDAt: {
+                readonly revokedAt: {
                   readonly dataType: 'pg/timestamptz';
                   readonly codecId: 'pg/timestamptz-date@1';
                   readonly nullable: true;
@@ -630,9 +642,9 @@ type ContractBase = Omit<
                   readonly unique: false;
                 },
                 {
-                  readonly name: 'Session_userId_revokeDAt_idx_7dc02502';
-                  readonly prefix: 'Session_userId_revokeDAt_idx';
-                  readonly columns: readonly ['userId', 'revokeDAt'];
+                  readonly name: 'Session_userId_revokedAt_idx_eae4cbef';
+                  readonly prefix: 'Session_userId_revokedAt_idx';
+                  readonly columns: readonly ['userId', 'revokedAt'];
                   readonly unique: false;
                 },
               ];
@@ -841,8 +853,8 @@ type ContractBase = Omit<
                 };
                 readonly cardinality: '1:N';
                 readonly on: {
-                  readonly localFields: readonly ['id'];
-                  readonly targetFields: readonly ['parentTokenId'];
+                  readonly localFields: readonly ['id', 'sessionId'];
+                  readonly targetFields: readonly ['parentTokenId', 'sessionId'];
                 };
               };
               readonly parent: {
@@ -853,8 +865,8 @@ type ContractBase = Omit<
                 readonly cardinality: 'N:1';
                 readonly nullable: true;
                 readonly on: {
-                  readonly localFields: readonly ['parentTokenId'];
-                  readonly targetFields: readonly ['id'];
+                  readonly localFields: readonly ['parentTokenId', 'sessionId'];
+                  readonly targetFields: readonly ['id', 'sessionId'];
                 };
               };
               readonly session: {
@@ -916,7 +928,7 @@ type ContractBase = Omit<
                   readonly typeParams: { readonly precision: 3 };
                 };
               };
-              readonly revokeDAt: {
+              readonly revokedAt: {
                 readonly nullable: true;
                 readonly type: {
                   readonly kind: 'scalar';
@@ -963,7 +975,7 @@ type ContractBase = Omit<
                 readonly expiresAt: { readonly column: 'expiresAt' };
                 readonly id: { readonly column: 'id' };
                 readonly lastActivityAt: { readonly column: 'lastActivityAt' };
-                readonly revokeDAt: { readonly column: 'revokeDAt' };
+                readonly revokedAt: { readonly column: 'revokedAt' };
                 readonly revokedReason: { readonly column: 'revokedReason' };
                 readonly userId: { readonly column: 'userId' };
               };

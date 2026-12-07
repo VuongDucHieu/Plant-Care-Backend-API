@@ -25,14 +25,29 @@ Establish and verify the local baseline before deploying to AWS. This reduces tr
 
 ## 5. Verification
 
-- Dependency installation: Pending.
-- Type checking: Pending.
-- Linting: Pending.
-- Production build: Pending.
-- Automated tests: Pending.
-- HTTP health checks: Pending.
-- PostgreSQL discovery: Pending.
-- Migration verification: Pending.
+| Verification | Status | Evidence |
+|---|---|---|
+| Git baseline | Passed | Source commit `3e85cde` |
+| Runtime compatibility | Passed | Node.js 24.21.0, pnpm 12.11.2 |
+| Dependency installation | Passed | Frozen lockfile installation |
+| Type checking | Pending evidence | Typecheck output not recorded |
+| Linting | Pending evidence | Lint output not recorded |
+| Production build artifact | Present | `dist/server.js` exists |
+| Automated tests | Passed (reported) | All tests passed according to local execution report |
+| Liveness check | Passed | HTTP 200 |
+| Readiness check | Passed | HTTP 200 |
+| PostgreSQL container | Healthy | PostgreSQL 17 image, host port 5434 |
+| Database schema discovery | Pending | Actual database tables not yet recorded |
+| Migration verification | Blocked | No migration path from database state to application contract |
+| Process failure experiment | Pending | Execution evidence not yet recorded |
+
+### 5.1. Known Migration Issue
+
+The existing migration targets contract `920a87b`, while the application contract is `03f7b94`.
+
+Prisma reports no migration path from the current database state to the application contract.
+
+The migration must be reconciled before implementing database-dependent features or deploying the application to Amazon RDS.
 
 ## 6. Failure Experiment
 
