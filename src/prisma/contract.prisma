@@ -39,7 +39,10 @@ model RefreshToken {
   revokedAt       DateTime?
   revokedReason   String?
 
-  session   Session @relation(fields: [sessionId], references: [id])
+  session   Session @relation(
+    fields: [sessionId], 
+    references: [id]
+  )
 
   parent    RefreshToken? @relation("TokenLineage", fields: [parentTokenId, sessionId], references: [id, sessionId])
 
