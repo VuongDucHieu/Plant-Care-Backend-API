@@ -23,7 +23,7 @@ import type {
 } from '@prisma/orm-postgres/contract/types';
 
 export type StorageHash =
-  StorageHashBase<'b720bd81489f0b79bb755fc04a990131e1a7b72d938fa49d372946696e425866'>;
+  StorageHashBase<'e2099f3e7a9005495d7769b75ba496089d9b8993ca343b571503b5c31982683e'>;
 export type ExecutionHash =
   ExecutionHashBase<'5748d91f64e33cc159a2616fe0a29246788d7370e60f5494c58d72f7e045e314'>;
 export type ProfileHash =
@@ -529,14 +529,9 @@ type ContractBase = Omit<
               uniques: readonly [
                 { readonly columns: readonly ['parentTokenId'] },
                 { readonly columns: readonly ['tokenHash'] },
+                { readonly columns: readonly ['id', 'sessionId'] },
               ];
               indexes: readonly [
-                {
-                  readonly name: 'RefreshToken_id_sessionId_idx_790c63f7';
-                  readonly prefix: 'RefreshToken_id_sessionId_idx';
-                  readonly columns: readonly ['id', 'sessionId'];
-                  readonly unique: false;
-                },
                 {
                   readonly name: 'RefreshToken_parentTokenId_sessionId_idx_b6560ba5';
                   readonly prefix: 'RefreshToken_parentTokenId_sessionId_idx';

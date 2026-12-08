@@ -722,15 +722,6 @@
               "indexes": [
                 {
                   "columns": [
-                    "id",
-                    "sessionId"
-                  ],
-                  "name": "RefreshToken_id_sessionId_idx_790c63f7",
-                  "prefix": "RefreshToken_id_sessionId_idx",
-                  "unique": false
-                },
-                {
-                  "columns": [
                     "parentTokenId",
                     "sessionId"
                   ],
@@ -770,6 +761,12 @@
                 {
                   "columns": [
                     "tokenHash"
+                  ]
+                },
+                {
+                  "columns": [
+                    "id",
+                    "sessionId"
                   ]
                 }
               ]
@@ -926,7 +923,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "b720bd81489f0b79bb755fc04a990131e1a7b72d938fa49d372946696e425866"
+    "storageHash": "e2099f3e7a9005495d7769b75ba496089d9b8993ca343b571503b5c31982683e"
   },
   "execution": {
     "executionHash": "5748d91f64e33cc159a2616fe0a29246788d7370e60f5494c58d72f7e045e314",
