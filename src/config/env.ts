@@ -19,6 +19,14 @@ const envSchema = z.object({
 
   MAX_IMAGE_MB: z.coerce.number().positive(),
   MAX_IMAGES: z.coerce.number().int().positive(),
+
+  JWT_ACCESS_SECRET: z.string().regex(/^[a-fA-F0-9]{64}$/),
+
+  JWT_ISSUER: z.string().min(1),
+
+  JWT_AUDIENCE: z.string().min(1),
+
+  REFRESH_TOKEN_PEPPER: z.string().regex(/^[a-fA-F0-9]{64}$/),
 });
 
 const result = envSchema.safeParse(process.env);
