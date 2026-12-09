@@ -1,0 +1,49 @@
+{
+    "project": "PlantCare",
+    "environment": "Lab",
+    "region": "us-east-1",
+    "vpc": {
+        "name": "plant-care-vpc",
+        "cidr": "10.0.0.0/16",
+        "enableDnsSupport": true,
+        "enableDnsHostnames": true
+    },
+    "subnets": [
+        {
+            "name": "plant-care-public-a",
+            "tier": "public",
+            "zone": "A",
+            "cidr": "10.0.1.0/24"
+        },
+        {
+            "name": "plant-care-public-b",
+            "tier": "public",
+            "zone": "B",
+            "cidr": "10.0.2.0/24"
+        },
+        {
+            "name": "plant-care-app-a",
+            "tier": "application",
+            "zone": "A",
+            "cidr": "10.0.11.0/24"
+        },
+        {
+            "name": "plant-care-app-b",
+            "tier": "application",
+            "zone": "B",
+            "cidr": "10.0.12.0/24"
+        },
+        {
+            "name": "plant-care-db-a",
+            "tier": "database",
+            "zone": "A",
+            "cidr": "10.0.21.0/24"
+        },
+        {
+            "name": "plant-care-db-b",
+            "tier": "database",
+            "zone": "B",
+            "cidr": "10.0.22.0/24"
+        }
+    ]
+}
