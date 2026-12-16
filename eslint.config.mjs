@@ -8,6 +8,11 @@ export default tseslint.config(
   ...tseslint.configs.recommended,
 
   {
+    ignores: [
+      "src/prisma/contract.d.ts",
+      "dist/**",
+    ],
+
     files: ['src/**/*.ts', 'src/**/*.tsx'],
 
     languageOptions: {
